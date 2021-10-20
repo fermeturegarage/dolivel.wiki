@@ -1,0 +1,112 @@
+# Installation de RSYNC et mise en place d'une sauvegarde
+## Installation
+```
+$ apt-get install rsync
+```
+
+On autorise le lancement de RSYNC :
+```
+$ sed -i -e 's/^[#]*\(RSYNC_ENABLE=\).*/\1true/' '/etc/default/rsync'
+```
+
+On ajoute un utilisateur rsync, un groupe rsync et on gère les droits :
+```
+$ useradd rsync
+$ passwd rsync
+$ groupadd rsync
+$ gpasswd -a rsync rsync
+```
+
+On crée le répertoire utilisateur rsync :
+```
+$ mkdir /home/rsync
+$ chown -R rsync:rsync /home/rsync
+$ chmod -R 755 /home/rsync
+```
+
+On crée la configuration :
+```
+$ nano /etc/rsyncd.conf
+```
+
+Configuration mono-utilisateur
+```
+uid = rsync
+gid = rsync
+use chroot = yes
+syslog facility = local5
+[share_rsync]
+  path = /home/rsync/share
+  comment = Synchro du répertoire share
+  read only = false
+```
+
+Voir la documentation pour une configuration différente.
+
+Lancement du serveur de synchronisation RSYNC :
+```
+$ service rsync start
+$ tail -n 25 /var/log/syslog # Pour vérifier si tout est ok, la ligne suivante doit apparaitre :
+$ blabla .... rsyncd[blabla]: rsyncd version 3.0.9 starting, listenig on port 873
+```
+
+Pour être certain du démarrage automatique :
+```
+$ update-rc.d rsync enable
+```
+
+## Utilisation de RSYNC
+
+Pour copier un serveur distant il faut que rsync soit installé sur les 2 serveurs.
+
+Pour intégrer le mot de passe distant, on install sshpass :
+```
+$ apt-get install sshpass
+```
+
+Utilisation pour copier à partir d'un serveur distant (tout sur la même ligne) :
+```
+$ sshpass -p 'MPD'
+$ rsync -avz -e 'ssh -p PORT' USER@IP_SERVER:/home/rsync /home/rsync
+```
+
+* IP_SERVER = adresse du serveur distant
+* PORT = port du serveur distant (si ce n'est pas le port 22 par défaut)
+* USER = nom de l'utilisateur à qui on se connecte
+* MDP = mot de passe de l'utilisateur distant avec 'ssh -p PORT''
+* -a : mode archive qui préserve les données (-r récursive et -l liens symboliques inclus)
+* -v : verbeux, affichage pendant l'exécution
+* -z : compression pendant transfert, fait travailler d'avantage le processeur
+* -e ssh : utilisation du protocole SSH
+* --delete : supprime les fichiers sur la cible qui n'existent pas sur la source
+
+Exemples :
+```
+$ sudo sshpass -p 'PASSWORD' rsync -av -e 'ssh -p 2412' rsync@135.125.182.179:/var/www/fermeturegarage/client/devis /home/rsync/
+
+$ sudo sshpass -p 'PASSWORD' rsync -av -e 'ssh -p 2412' debian@135.125.182.179:/var/www/fermeturegarage /home/rsync/
+```
+
+## Utilisation de CRON
+
+Pour éditer la table cron :
+```
+$ crontab -e
+$ crontab -l # Pour lister les actions programmées
+```
+
+Chaque ligne contient 6 champs. Les 5 premières déterminent, indiqués par une étoile les moments d'exécution de la tâche décrite au 6ème champ.
+
+Une * indique que la totalité de la prériode est prise en compte :
+1. minutes (0-59)
+1. heures (0-23)
+1. jour du mois (1-31)
+1. mois de l'année (1-12)
+1. jour de la semaine (0-6, 0 = dimanche)
+
+Il est possible d'y indiquer :
+1. une valeur précise
+1. une liste ex: 1,3,5
+1. un interval ex: 1-5
+1. une étoile * pour toute les valeurs
+1. une répétition ex: */5 toutes les 5 minutes
