@@ -1,4 +1,7 @@
 # Installation PHP 5.6 sur Debian 10
+
+L'installation de PHP 5.6 sur Debian 10 demande quelques manipulations :
+
 ```
 $ sudo apt update
 $ sudo apt upgrade
