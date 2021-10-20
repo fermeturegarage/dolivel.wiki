@@ -1,4 +1,4 @@
-# MEMO
+# Mémo
 
 Cheminement voulu du code pour récupérer une information de `Dolibarr` via `l'API`
 
