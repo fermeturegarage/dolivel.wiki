@@ -22,7 +22,7 @@ Android Studio
 
 GitHub et Packagist
 
-[Composer (Mémo)](Utilisation-de-Composer)
+[Composer](Utilisation-de-Composer) (mémo)
 
 ## Programmation
 
@@ -37,7 +37,7 @@ Python
 
 ### Laravel
 
-Bases de Laravel (Mémo)
+Bases de Laravel (mémo)
 
 [Routing](https://laravel.com/docs/8.x/routing) |
 [Controllers](https://laravel.com/docs/8.x/controllers) |
@@ -52,9 +52,9 @@ Bases de Laravel (Mémo)
 
 ### Packages (Vendor)
 
-[Créer un Package](Créer-un-Package)
+[Créer un Package](Créer-un-Package) (mémo)
 
-[Développer un Package](Développer-un-Package)
+[Développer un Package](Développer-un-Package) (mémo)
 
 ### Frameworks
 
