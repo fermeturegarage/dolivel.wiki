@@ -1,4 +1,4 @@
-# Composer
+# Utilisation de Composer
 
 Les commandes les plus utiles de Composer.
 
