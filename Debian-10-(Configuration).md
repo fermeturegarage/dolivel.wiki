@@ -519,3 +519,329 @@ $ rm -fr dolibarr-x.y.z
 * Effacer le fichier de verrouillage `install.lock`.
 * Suivre la procédure, garder la version proposer et faire les MAJ successives.
 * Verrouiller l'installation en re-créant `install.lock`.
+
+
+
+## Installation Node.js
+
+### Pré-requis
+
+* Apache2
+* Curl
+
+### Installation Node.js + npm
+
+On télécharge les sources et on installe
+
+setup_6.x => peut être supérieur
+
+```
+$ curl -sL https://deb.nodesource.com/setup_6.x -o nodesource_setup.sh
+$ sudo bash nodesource_setup.sh
+$ sudo apt-get install nodejs npm
+$ sudo apt-get install build-essential
+```
+
+ou
+
+```
+$ sudo curl -sL https://deb.nodesource.com/setup_12.x | sudo bash -
+$ sudo apt-get install -y nodejs npm
+$ sudo apt-get install build-essential
+```
+
+Installation PM2 (à voir)
+```
+$ sudo npm install -g pm2
+$ sudo pm2 start test.js
+```
+
+Configuration Apache
+```
+$ sudo a2enmod proxy
+$ sudo a2enmod proxy_http
+$ sudo service apache2 restart
+```
+
+On crée un Vhost pour accéder au serveur Node.js
+```
+<VirtualHost *:80>
+  ServerName example.com
+  ProxyRequests Off
+  ProxyPreserveHost On
+  ProxyVia Full
+  <Proxy *>
+    Require all granted
+  </Proxy>
+  <Location /nodejs>
+    ProxyPass http://127.0.0.1:8080
+    ProxyPassReverse http://127.0.0.1:8080
+  </Location>
+</VirtualHost>
+```
+
+
+
+## Installation Vue.js
+### Espace de développement
+
+On installe Vue-cli, un outil de création de projet Vue-JS
+```
+$ npm install -g @vue/cli
+```
+
+### Création d'un projet
+
+Création d'un projet dans le dossier courant
+```
+$ vue create mon-projet
+$ cd mon-projet
+$ npm install
+```
+
+Lancement du projet en mode développement sur le port 8080 (toujours en étant situé dans le dossier du projet)
+```
+$ npm run serve
+```
+
+### Création d'un projet Webpack
+
+Création d'un projet dans le dossier courant
+```
+$ vue init webpack mon-projet
+  This will install Vue 2.x version of the template.
+  For Vue 1.x use: vue init webpack#1.0 pierre
+  ? Project name pierre
+  ? Project description A Vue.js project
+  ? Author pierre <pierrefay@myemail.com>
+  ? Vue build standalone
+  ? Install vue-router? No
+  ? Use ESLint to lint your code? No
+  ? Pick an ESLint preset Standard
+  ? Setup unit tests with Karma + Mocha? No
+  ? Setup e2e tests with Nightwatch? No
+$ cd mon-projet
+$ npm install
+$ npm run dev # Pour lancer le serveur de développement
+$ npm run build # Pour compiler le projet (dossier dist/ créé)
+```
+
+Ajouter dans le fichier `build/webpack.dev.conf.js` dans la section `devServer: {`
+```
+allowedHosts: [
+  'mon-projet.com',
+  'www.mon-projet.com',
+],
+```
+
+
+
+## Installation PHP 5.6 sur Debian 10
+```
+$ sudo apt update
+$ sudo apt upgrade
+
+$ sudo apt install ca-certificates apt-transport-https lsb-release
+
+$ wget -q https://packages.sury.org/php/apt.gpg -O- | sudo apt-key add -
+
+$ echo "deb https://packages.sury.org/php/ $(lsb_release -sc) main" | sudo tee /etc/apt/sources.list.d/php.list
+
+$ sudo apt update
+$ sudo apt install php5.6
+
+$ sudo apt install php5.6-cli php5.6-common php5.6-curl php5.6-mbstring php5.6-mysql php5.6-xml
+```
+
+ou
+
+```
+$ sudo apt-get install php5.6-{common,bcmath,bz2,intl,gd,mbstring,mysql,zip,cli,fpm,json,pdo,mbstring,curl,xml,imagick,tidy,xmlrpc,dev,imap,opcache,soap} -y
+```
+
+
+
+## Installation de RSYNC et mise en place d'une sauvegarde
+### Installation
+```
+$ apt-get install rsync
+```
+
+On autorise le lancement de RSYNC :
+```
+$ sed -i -e 's/^[#]*\(RSYNC_ENABLE=\).*/\1true/' '/etc/default/rsync'
+```
+
+On ajoute un utilisateur rsync, un groupe rsync et on gère les droits :
+```
+$ useradd rsync
+$ passwd rsync
+$ groupadd rsync
+$ gpasswd -a rsync rsync
+```
+
+On crée le répertoire utilisateur rsync :
+```
+$ mkdir /home/rsync
+$ chown -R rsync:rsync /home/rsync
+$ chmod -R 755 /home/rsync
+```
+
+On crée la configuration :
+```
+$ nano /etc/rsyncd.conf
+```
+
+# Configuration mono-utilisateur
+```
+uid = rsync
+gid = rsync
+use chroot = yes
+syslog facility = local5
+[share_rsync]
+  path = /home/rsync/share
+  comment = Synchro du répertoire share
+  read only = false
+```
+
+Voir la documentation pour une configuration différente.
+
+Lancement du serveur de synchronisation RSYNC :
+```
+$ service rsync start
+$ tail -n 25 /var/log/syslog # Pour vérifier si tout est ok, la ligne suivante doit apparaitre :
+$ blabla .... rsyncd[blabla]: rsyncd version 3.0.9 starting, listenig on port 873
+```
+
+Pour être certain du démarrage automatique :
+```
+$ update-rc.d rsync enable
+```
+
+### Utilisation de RSYNC
+
+Pour copier un serveur distant il faut que rsync soit installé sur les 2 serveurs.
+
+Pour intégrer le mot de passe distant, on install sshpass :
+```
+$ apt-get install sshpass
+```
+
+Utilisation pour copier à partir d'un serveur distant (tout sur la même ligne) :
+```
+$ sshpass -p 'MPD'
+$ rsync -avz -e 'ssh -p PORT' USER@IP_SERVER:/home/rsync /home/rsync
+```
+
+* IP_SERVER = adresse du serveur distant
+* PORT = port du serveur distant (si ce n'est pas le port 22 par défaut)
+* USER = nom de l'utilisateur à qui on se connecte
+* MDP = mot de passe de l'utilisateur distant avec 'ssh -p PORT''
+* -a : mode archive qui préserve les données (-r récursive et -l liens symboliques inclus)
+* -v : verbeux, affichage pendant l'exécution
+* -z : compression pendant transfert, fait travailler d'avantage le processeur
+* -e ssh : utilisation du protocole SSH
+* --delete : supprime les fichiers sur la cible qui n'existent pas sur la source
+
+Exemples :
+```
+$ sudo sshpass -p 'PASSWORD' rsync -av -e 'ssh -p 2412' rsync@135.125.182.179:/var/www/fermeturegarage/client/devis /home/rsync/
+
+$ sudo sshpass -p 'PASSWORD' rsync -av -e 'ssh -p 2412' debian@135.125.182.179:/var/www/fermeturegarage /home/rsync/
+```
+
+### Utilisation de CRON
+
+Pour éditer la table cron :
+```
+$ crontab -e
+$ crontab -l # Pour lister les actions programmées
+```
+
+Chaque ligne contient 6 champs. Les 5 premières déterminent, indiqués par une étoile les moments d'exécution de la tâche décrite au 6ème champ.
+
+Une * indique que la totalité de la prériode est prise en compte :
+1. minutes (0-59)
+1. heures (0-23)
+1. jour du mois (1-31)
+1. mois de l'année (1-12)
+1. jour de la semaine (0-6, 0 = dimanche)
+
+Il est possible d'y indiquer :
+1. une valeur précise
+1. une liste ex: 1,3,5
+1. un interval ex: 1-5
+1. une étoile * pour toute les valeurs
+1. une répétition ex: */5 toutes les 5 minutes
+
+
+
+## Sauvegarde Mysql sur Debian
+### Utilisation de MYSQLDUMP et CRONTAB
+
+On utilise la fonction mysqldump :
+```
+$ mysqldump -u USER -p'PASSWORD' NOM_BASE | gzip -c > /fichier/destination.sql.gz
+```
+
+Exemple :
+```
+$ mysqldump -u root -p'PASSWORD' fermeturegarage | gzip -c > /home/rsync/mysql/fermeturegarage.`date +\%A`.sql.gz
+```
+
+* %A = nom complet du jour en cours
+* %B = nom complet du mois en cours
+* Utiliser date --help pour plus d'informations
+
+Utiliser crontab pour créer des sauvegardes régulières :
+```
+crontab -e
+0 1 * * * mysqldump journalier
+0 0 1 * * mysqldump mensuel
+crontab -l pour vérifier
+```
+
+### Pour ne pas afficher les PASSWORD dans CRONTAB
+
+Le fichier `.my.cnf` est caché dans le répertoire personnel.
+```
+$ sudo nano ~/.my.cnf
+```
+
+```
+[mysqldump]
+password=MON_PASSWORD
+```
+
+```
+$ sudo chmod 600 ~/.my.cnf # Facultatif
+```
+
+Il est maintenant possible de démarrer mysqldump sans -p[password].
+```
+$ mysqldump -u root NOM_BASE | gzip -c > /fichier/destination.sql.gz
+```
+
+/!\ Comme CRON démarre en mode root, il faut utiliser --defaults-extra-file pour mysqldump :
+```
+0 1 * * * mysqldump --defaults-extra-file=/home/USER/.my.cnf -u root ...
+```
+
+
+
+## Installation de Docker
+### Récupération d'une image
+
+Recherche d'une image :
+```
+$ # Pour l'exemple on va chercher Debian avec note max
+$ docker search –filter stars=10 debian```
+
+Installation d'une image (pull) :
+apt-get update
+apt-get upgrade
+docker pull debian # Toujours pour une installation de Debian
+Possibilité d'utiliser "docker load" pour importer un fichier .tar.gz
+
+Liste des containers :
+docker images
