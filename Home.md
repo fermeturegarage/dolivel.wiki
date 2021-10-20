@@ -14,11 +14,15 @@ Certificats SSL
 
 ## Environnement de développement
 
+### Logiciels
+
 Laragon (Serveur local)
 
 Visual Studio Code
 
 Android Studio
+
+### Services
 
 GitHub et Packagist
 
