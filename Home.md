@@ -19,7 +19,7 @@ Documentation |
 [Apache](https://httpd.apache.org/docs/2.4/) |
 [Debian](https://www.debian.org/doc/manuals/debian-handbook/index.fr.html)
 
-Tuto |
+Tutoriel |
 [Docker](https://www.wanadev.fr/24-tuto-docker-demarrer-docker-partie-2/) |
 [Portainer](https://www.ie-concept.fr/installation-de-portainer-pour-la-gestion-des-conteneurs-docker/)
 
