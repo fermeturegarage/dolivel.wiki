@@ -2,11 +2,7 @@
 
 ## Gestion des serveurs
 
-Installation d'un serveur LAMP |
-[Apache](https://httpd.apache.org/docs/2.4/) |
-[Debian](https://www.debian.org/doc/manuals/debian-handbook/index.fr.html)
-
-Debian 10 (**mémo**) |
+(**wiki**) Debian 10 |
 [Serveur LAMP](Debian-10-Serveur-LAMP) |
 [Sécurité](Debian-10-Sécurité) |
 [Let's Encrypt](Debian-10-Let's-Encrypt) |
@@ -15,9 +11,13 @@ Debian 10 (**mémo**) |
 [Backup MySQL](Debian-10-Backup-MySQL) |
 [PHP 5.6](Debian-10-PHP-5.6)
 
-Docker (**mémo**) |
+(**wiki**) Docker |
 [Installation](Docker-Installation) |
 [Portainer](Docker-Portainer)
+
+Installation d'un serveur LAMP |
+[Apache](https://httpd.apache.org/docs/2.4/) |
+[Debian](https://www.debian.org/doc/manuals/debian-handbook/index.fr.html)
 
 Utilisation de Docker |
 [Docker](https://www.wanadev.fr/24-tuto-docker-demarrer-docker-partie-2/) |
@@ -29,7 +29,7 @@ Certificats SSL
 
 ### Logiciels
 
-Laragon (**mémo**) |
+(**wiki**) Laragon |
 [Installation](Laragon-Installation)
 
 Visual Studio Code
@@ -38,13 +38,14 @@ Android Studio
 
 ### Services
 
-GitHub et Packagist
+(**wiki**) GitHub et Packagist |
+[Mémo](Git-Mémo)
 
-Composer (**mémo**) |
+(**wiki**) Composer |
 [Installation](Composer-Installation) |
 [Commandes](Composer-Mémo)
 
-Node.js (**mémo**) |
+(**wiki**) Node.js |
 [Installation](Node.js-Installation)
 
 ## Programmation
@@ -60,7 +61,7 @@ Python
 
 ### Laravel
 
-Laravel 8 (**mémo**) |
+(**wiki**) Laravel 8 |
 [Installation](Laravel-8-Installation) |
 [Démarrage](Laravel-8-Démarrage) |
 [MDB Pro 5](Laravel-8-MDB-Pro-5) |
@@ -79,24 +80,24 @@ Laravel 8 (**mémo**) |
 
 ### Packages (Vendor)
 
-Packages (**mémo**) |
+(**wiki**) Packages |
 [Création](Package-Création) |
 [Développement](Package-Développement)
 
 ### Frameworks
 
-Dolibarr (**mémo**) |
+(**wiki**) Dolibarr |
 [Installation](Dolibarr-Installation) |
 [Configuration](Dolibarr-Configuration) |
+
+(**wiki**) Vue.js |
+[Installation](Vue.js-Installation)
 
 [Dolibarr](https://doxygen.dolibarr.org/13.0/index.html)
 
 [Thelia 1.5.4](http://wiki.thelia.net/wiki/index.php?title=Accueil)
 
 [MDBootstrap](https://mdbootstrap.com/docs/standard/getting-started/installation/)
-
-Vue.js (**mémo**) |
-[Installation](Vue.js-Installation)
 
 ## Marketing
 
