@@ -85,6 +85,9 @@ Documentation |
 [Création](Package-Création) |
 [Développement](Package-Développement)
 
+Documentation |
+[Laravel Package](https://laravelpackage.com/)
+
 ### Frameworks
 
 (**wiki**) Dolibarr |
