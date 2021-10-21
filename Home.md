@@ -15,11 +15,11 @@
 [Installation](Docker-Installation) |
 [Portainer](Docker-Portainer)
 
-Documentation serveur LAMP |
+Documentation |
 [Apache](https://httpd.apache.org/docs/2.4/) |
 [Debian](https://www.debian.org/doc/manuals/debian-handbook/index.fr.html)
 
-Tuto Docker |
+Tuto |
 [Docker](https://www.wanadev.fr/24-tuto-docker-demarrer-docker-partie-2/) |
 [Portainer](https://www.ie-concept.fr/installation-de-portainer-pour-la-gestion-des-conteneurs-docker/)
 
@@ -30,7 +30,7 @@ Tuto Docker |
 (**wiki**) Laragon |
 [Installation](Laragon-Installation)
 
-Visual Studio Code
+VS Code
 
 Android Studio
 
@@ -75,6 +75,7 @@ Documentation |
 [Middleware](https://laravel.com/docs/8.x/middleware) |
 [Validation](https://laravel.com/docs/8.x/validation)
 
+Documentation |
 [Guzzle](https://docs.guzzlephp.org/en/stable/index.html) |
 [Fortify](https://laravel.com/docs/8.x/fortify)
 
@@ -93,20 +94,19 @@ Documentation |
 (**wiki**) Vue.js |
 [Installation](Vue.js-Installation)
 
-[Dolibarr](https://doxygen.dolibarr.org/13.0/index.html)
-
-[Thelia 1.5.4](http://wiki.thelia.net/wiki/index.php?title=Accueil)
-
+Documentation |
+[Dolibarr](https://doxygen.dolibarr.org/13.0/index.html) |
+[Thelia 1.5.4](http://wiki.thelia.net/wiki/index.php?title=Accueil) |
 [MDBootstrap](https://mdbootstrap.com/docs/standard/getting-started/installation/)
 
 ## Marketing
 
 ### Gestion et Développement E-Commerce
 
-[Google Ads](https://support.google.com/google-ads/answer/6146252?hl=fr)
-
-[Google Analytics](https://support.google.com/analytics/?hl=fr#topic=9143232)
-
+Documentation |
+[Google Ads](https://support.google.com/google-ads/answer/6146252?hl=fr) |
+[Google Analytics](https://support.google.com/analytics/?hl=fr#topic=9143232) |
 [Google Merchant Center](https://support.google.com/merchants/?hl=fr#topic=7259123)
 
+Documentation |
 [API Paypal](https://developer.paypal.com/docs/api/orders/v2/#definition-payer)
