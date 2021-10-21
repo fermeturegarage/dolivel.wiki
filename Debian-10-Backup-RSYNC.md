@@ -82,9 +82,9 @@ $ rsync -avz -e 'ssh -p PORT' USER@IP_SERVER:/home/rsync /home/rsync
 
 Exemples :
 ```
-$ sudo sshpass -p 'PASSWORD' rsync -av -e 'ssh -p 2412' rsync@135.125.182.179:/var/www/fermeturegarage/client/devis /home/rsync/
+$ sudo sshpass -p 'PASSWORD' rsync -av -e 'ssh -p 2412' rsync@111.111.111.111:/var/www/fermeturegarage/clt/devis /home/rsync/
 
-$ sudo sshpass -p 'PASSWORD' rsync -av -e 'ssh -p 2412' debian@135.125.182.179:/var/www/fermeturegarage /home/rsync/
+$ sudo sshpass -p 'PASSWORD' rsync -av -e 'ssh -p 2412' debian@111.111.111.111:/var/www/fermeturegarage /home/rsync/
 ```
 
 ## Utilisation de CRON
