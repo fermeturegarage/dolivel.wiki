@@ -39,9 +39,13 @@ On retourne à l'espace de développement et on ajoute au `composer.json` (en re
 $ composer dump-autoload
 ```
 
-## Class du projet
+## Une Class pour le projet
+
+### Création d'une Class
 
 Créer un fichier Class `Client` du projet dans le dossier `src/`
+
+(On peut en créer plusieurs qu'il suffira d'appeler avec le `namespace`)
 ```
 // packages/mesprojets/test/src/Client.php
 <?php
@@ -55,7 +59,7 @@ Créer un fichier Class `Client` du projet dans le dossier `src/`
   }
 ```
 
-## Exemple d'utilisation dans Laravel, on ajoute une `Route`
+### Exemple d'utilisation dans Laravel, on ajoute une Route
 ```
 use Mesprojets\Test\Client;
 
@@ -64,3 +68,79 @@ Route::get('/hello/{name}', function ($sName) {
   return $client->hello($sName);
 });
 ```
+
+### Pour résumer
+
+* **Mesprojets** : Nom du créateur ou du fournisseur
+* **Test** : Nom du Package
+* **Client** : Nom de la `Class` demandée
+* **hello()** : Une fonction de la `Class` demandée
+
+## Création du Provider pour le Package
+
+### Création du fichier
+
+Le `Provider` est le point d'entré du Package, il regroupe les informations pour accéder aux Controllers, Views, Migrations, Routes.
+
+On génère le `Provider` dans le dossier principal du dossier, puis on le déplace dans le dossier `src/` du Package
+```
+$ php artisan make:provider TestServiceProvider
+
+/app/Providers/TestServiceProvider.php > /packages/mesprojets/test/src/
+```
+
+* `boot()` : Initialise certaines routes ou ajoute un écouteur d'évènement
+* `register()` : Pour lier notre package aux classes à l'intérieur du conteneur de l'application
+
+On pense à modifier le `namespace`
+```
+App\Providers > Mesprojets\Test
+```
+
+### Enregistrement au projet (pour le développement local seulement)
+
+On ajoute le `Provider` à notre projet principal dans `config/app.php`
+```
+* Application Service Providers...
+*/
+App\Providers\RouteServiceProvider::class,
+Mesprojets\Test\TestServiceProvider::class,
+```
+
+### Chargement automatique
+
+Pour créer un chargement automatique du `Provider` on ajoute le chargement dans `composer.json` du Package
+```
+"autoload": { ... },
+"extra": {
+  "laravel": {
+    "providers": [
+      "Mesprojets\\Test\\TestServiceProvider"
+    ]
+  }
+},
+```
+
+Maintenant tous ce qui enregistré dans le `ServiceProvider` sera accessible dans l'application
+
+## Fichier de configuration
+
+Todo
+
+## Création de la Migration
+
+Todo
+
+## Créer le Model pour la Table
+
+Todo
+
+## Créer un Controller
+
+Créer et déplacer un `Controller`
+```
+$ php artisan make:controller TestController
+
+/app/Http/Controllers/TestController.php > /packages/mesprojets/test/src/
+```
+
