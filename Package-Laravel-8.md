@@ -153,6 +153,6 @@ Pour que les sessions s'enregistrent correctement via l'utilisation dans un pack
 Entourer les routes du middleware `web` dans le fichier `web.php` du package
 ```PHP
 Route::middleware(['web'])->group(function () {
-  [toutes les routes]
+  // Toutes les routes
 });
 ```
