@@ -144,3 +144,15 @@ $ php artisan make:controller TestController
 /app/Http/Controllers/TestController.php > /packages/mesprojets/test/src/
 ```
 
+## Sessions avec Packages
+
+Pour que les sessions s'enregistrent correctement via l'utilisation dans un package il faut ajouter le middleware `web` à toutes les routes
+
+### Middleware sur Routes
+
+Entourer les routes du middleware `web` dans le fichier `web.php` du package
+```PHP
+Route::middleware(['web'])->group(function () {
+  [toutes les routes]
+});
+```
