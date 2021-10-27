@@ -83,7 +83,8 @@ Documentation |
 
 (**wiki**) Packages |
 [Création](Package-Création) |
-[Développement](Package-Développement)
+[Développement](Package-Développement) |
+[Laravel 8](Package-Laravel-8)
 
 Documentation |
 [Laravel Package](https://laravelpackage.com/)
