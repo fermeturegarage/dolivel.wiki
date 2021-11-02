@@ -45,6 +45,7 @@ $ echo "deb https://packages.sury.org/php/ $(lsb_release -sc) main" | sudo tee /
 Installation des paquets :
 ```
 $ apt update
+$ apt upgrade
 $ apt -y install php7.4
 ```
 
