@@ -4,10 +4,14 @@ Procédure d'installation d'un serveur `Linux` `Apache` `MySQL` `PHP` (LAMP).
 
 L'installation de `phpMyAdmin` peut être remplacée pour l'utilisation d'un outil de gestion BDD.
 
+Toute l'installation doit se faire en mode super-utilisateur (su ou sudo)
+
 ## Apache 2
 
 Installation des paquets :
 ```
+$ apt-get update
+$ apt-get upgrade
 $ apt-get install apache2 apache2-doc
 ```
 
