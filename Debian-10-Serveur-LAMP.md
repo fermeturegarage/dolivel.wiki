@@ -114,6 +114,14 @@ Changer les accès de www :
 ```
 $ chmod -R 775 /var/www/
 ```
+## Créer un utilisateur pour agir avec les droits root
+
+Création d'un utilisateur :
+```
+$ adduser NOM_UTILISATEUR
+$ usermod -aG sudo NOM_UTILISATEUR
+$ su - NOM_UTILISATEUR
+```
 
 ## Gestion des groupes
 
