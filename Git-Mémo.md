@@ -3,7 +3,6 @@
 $ sudo apt update && sudo apt upgrade
 $ sudo apt install git-all
 $ git --version
-
 ```
 
 # Utilisation de Git avec Github
