@@ -52,4 +52,6 @@ $ # a2dissite example.com pour désactiver un site
 
 Voir la documentation Let's Encrypt qui va générer les Vhosts SSL pendant la procédure d'installation.
 
+/!\ Attention de **bien attendre la disponibilité DNS des redirections** avant de démarrer la configuration.
+
 [Wiki Debian 10 Let's Encrypt](Debian-10-Let's-Encrypt)
