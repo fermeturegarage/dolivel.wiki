@@ -40,9 +40,9 @@ $ sudo certbot renew --dry-run
 
 La commande de renouvellement certbot est installée dans l'un des emplacements suivants :
 ```
+$ systemctl list-timers
 $ /etc/crontab/
 $ /etc/cron.*/*
-$ systemctl list-timers
 ```
 
 Vérifier la prise en charge du certificat sur les domaines.
