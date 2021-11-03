@@ -44,5 +44,12 @@ Pour activer une configuration :
 $ a2ensite example.com
 $ apachectl configtest # Pour tester
 $ systemctl restart apache2
+
 $ # a2dissite example.com pour désactiver un site
 ```
+
+## Gestion des ports SSL
+
+Voir la documentation Let's Encrypt qui va générer les Vhosts SSL pendant la procédure d'installation.
+
+[Wiki Debian 10 Let's Encrypt](Debian-10-Let's-Encrypt)
