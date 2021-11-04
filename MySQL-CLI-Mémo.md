@@ -5,13 +5,13 @@ Source : [buzut.net/maitrisez-mysql-en-cli](https://buzut.net/maitrisez-mysql-en
 ## Connexion
 
 Connexion simple avec `-u` pour le nom d'utilisateur et `-p` pour demander le mpd :
-```
+```console
 $ mysql -u UTILISATEUR -p
 $ Enter password:
 ```
 
 Serveur distant avec `-h` pour le serveur et `-P` pour le port :
-```
+```console
 $ mysql -u UTILISATEUR -p -h localhost -P 3306
 ```
 
@@ -71,18 +71,18 @@ Version du moteur `SELECT VERSION();`
 Utilisateur utilisé `SELECT USER();`
 
 ### Utiliser une commande depuis le bash
-```MYSQL
+```console
 $ mysql -u [username] -p -e "CREATE DATABASE nom_de_la_base"
 ```
 
 ### Exécuter un fichier SQL
-```MYSQL
-mysql -u [username] -p ma_base < /home/utilisateur/monfichier.sql
+```console
+$ mysql -u [username] -p ma_base < /home/utilisateur/monfichier.sql
 ```
 
 ### Faire la sauvegarde d'une base
 
 On utilise `mysqldump` : 
-```MYSQL
-mysqldump -u [username] -p --single-transaction ma_base > /home/utilisateur/monfichier.sql
+```console
+$ mysqldump -u [username] -p --single-transaction ma_base > /home/utilisateur/monfichier.sql
 ```
