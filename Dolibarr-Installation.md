@@ -21,7 +21,7 @@ $ chown -R www-data:www-data /var/www/html/dolibarr
 On crée un fichier de configuration vide avec les bons droits :
 ```
 $ touch dolibarr/htdocs/conf/conf.php
-$ chmod 600 dolibarr/htdocs/conf/conf.php
+$ chmod 400 dolibarr/htdocs/conf/conf.php
 $ chown www-data dolibarr/htdocs/conf/conf.php
 ```
 
