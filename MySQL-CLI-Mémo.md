@@ -39,8 +39,6 @@ DROP DATABASE nom_de_la_base;
 USE nom_de_la_base;
 ```
 
-## Gestion des tables
-
 ## Gestion des utilisateurs
 
 ### Créer un utilisateur
@@ -65,10 +63,6 @@ GRANT ALL PRIVILEGES ON nom_de_la_base.* TO 'nom_utilisateur'@'localhost';
 REVOKE DELETE on *.* FROM 'buzut_app'@'localhost';
 REVOKE ALL PRIVILEGES on nom_de_la_base.* FROM 'buzut_app'@'localhost';
 ```
-
-## Gestion des données
-
-## Sélection et affichage
 
 ## Fonctions de base
 
