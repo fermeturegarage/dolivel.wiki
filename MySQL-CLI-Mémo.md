@@ -98,3 +98,5 @@ $ mysqldump -u [username] -p'[mot_de_passe]' ma_base | gzip -c > /home/utilisate
 `%a` (Sun), `%A` (Sunday), `%b` (Jan), `%B` (January), `%W` (00..53)
 
 `%d` (01..31), `%m` (01..12), `%y` `%Y` année 2 et 4 chiffres, `%D` date (mm/jj/aa)
+
+(**wiki**) [Utilisation de MYSQLDUMP et CRONTAB](Debian-10-Backup-MySQL)
