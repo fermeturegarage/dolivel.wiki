@@ -11,6 +11,10 @@
 [Backup MySQL](Debian-10-Backup-MySQL) |
 [PHP 5.6](Debian-10-PHP-5.6)
 
+(**wiki**) MySQL |
+[MySQL CLI Mémo](MySQL-CLI-Mémo) |
+[Backup MySQL](Debian-10-Backup-MySQL)
+
 (**wiki**) Docker |
 [Installation](Docker-Installation) |
 [Portainer](Docker-Portainer)
