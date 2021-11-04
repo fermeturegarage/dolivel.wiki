@@ -87,6 +87,8 @@ mysql -u [username] -p ma_base < /home/utilisateur/monfichier.sql
 ```
 
 ### Faire la sauvegarde d'une base
+
+On utilise `mysqldump` : 
 ```MYSQL
-mysql -u [username] -p --single-transaction ma_base > /home/utilisateur/monfichier.sql
+mysqldump -u [username] -p --single-transaction ma_base > /home/utilisateur/monfichier.sql
 ```
