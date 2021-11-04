@@ -86,3 +86,15 @@ On utilise `mysqldump` :
 ```console
 $ mysqldump -u [username] -p --single-transaction ma_base > /home/utilisateur/monfichier.sql
 ```
+
+Avec un `gzip` et la commande `date +` : 
+```console
+$ mysqldump -u [username] -p'[mot_de_passe]' ma_base | gzip -c > /home/utilisateur/monfichier.`date +\%A`.sql.gz
+```
+`-p` et `'[mot_de_passe]'` doivent être attachés
+
+`%H` heure (00..23), `%M` minutes, `%S` secondes, `%T` heure actuelle (hh:mm:ss)
+
+`%a` (Sun), `%A` (Sunday), `%b` (Jan), `%B` (January), `%W` (00..53)
+
+`%d` (01..31), `%m` (01..12), `%y` `%Y` année 2 et 4 chiffres, `%D` date (mm/jj/aa)
