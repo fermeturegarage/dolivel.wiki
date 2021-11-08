@@ -45,6 +45,8 @@ $ mysqldump -u root NOM_BASE | gzip -c > /fichier/destination.sql.gz
 ```
 
 /!\ Comme CRON démarre en mode root, il faut utiliser --defaults-extra-file pour mysqldump :
+
+(sauf si le fichier ~/.my.cnf à été enregistré en root)
 ```
 0 1 * * * mysqldump --defaults-extra-file=/home/USER/.my.cnf -u root ...
 ```
