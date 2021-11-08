@@ -92,6 +92,17 @@ $ sudo sshpass -p 'PASSWORD' rsync -av -e 'ssh -p 2412' rsync@111.111.111.111:/v
 $ sudo sshpass -p 'PASSWORD' rsync -av -e 'ssh -p 2412' debian@111.111.111.111:/var/www/fermeturegarage /home/rsync/
 ```
 
+## Problème de connexion avec RSYNC
+
+Si on obtient l'erreur `Host key verification failed.`
+
+Il faut essayer de se connecter au serveur distant avec la commande ssh : 
+```console
+$ ssh -v login@host [-p NUM_PORT]
+```
+
+Ensuite se déconnecter `exit` et réessayer Rsync
+
 ## Utilisation de CRON
 
 Pour éditer la table cron :
