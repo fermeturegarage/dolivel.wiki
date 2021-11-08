@@ -41,7 +41,12 @@ syslog facility = local5
   read only = false
 ```
 
-Voir la documentation pour une configuration différente.
+Voir la documentation pour une configuration différente. Ex : 
+```conf
+read only = no
+auth users = user1, user2, rsync
+secrets file = /etc/rsyncd.secrets
+```
 
 Lancement du serveur de synchronisation RSYNC :
 ```
