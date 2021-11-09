@@ -17,7 +17,7 @@ $ apt-get update && apt-get upgrade && dist-upgrade
 
 Si l'on souhaite faire une mise à jour majeure du système :
 ```console
-$ nano etc/apt/sources.list
+$ nano /etc/apt/sources.list
 $ deb http://ftp.fr.debian.org/debian/ stable main contrib # Miroir source
 $ apt-get update
 $ apt-get dist-upgrade
