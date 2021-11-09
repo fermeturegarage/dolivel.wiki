@@ -12,7 +12,7 @@
 Mise à jour de la liste des paquets et des paquets :
 ```console
 $ cat /etc/debian_version
-$ apt-get update && apt-get upgrade && dist-upgrade
+$ apt-get update && apt-get upgrade && apt-get dist-upgrade
 ```
 
 Si l'on souhaite faire une mise à jour majeure du système :
