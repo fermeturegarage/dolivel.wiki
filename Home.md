@@ -41,7 +41,8 @@ Android Studio
 ### Services
 
 (**wiki**) GitHub et Packagist |
-[Mémo](Git-Mémo)
+[Mémo](Git-Mémo) |
+[SSH](Git-SSH)
 
 (**wiki**) Composer |
 [Installation](Composer-Installation) |
