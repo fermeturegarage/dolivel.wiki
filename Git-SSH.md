@@ -74,6 +74,8 @@ $ git checkout -t [nom_remote]/[branche]
 On crée le hook pour automatiser tout ça : 
 
 ```bash
+$ nano [Projet].git/hooks/post-update
+
 #!/bin/bash
 echo "********** mise en production *********"
 cd /var/www/html/[Projet]
