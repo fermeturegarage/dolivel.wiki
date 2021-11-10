@@ -68,7 +68,7 @@ Dans le dossier qui devra être affiché :
 $ git init
 $ git remote add origin [nom_projet].git
 $ git fetch
-$ git git checkout -t origin/master
+$ git checkout -t [nom_remote]/[branche]
 ```
 
 On crée le hook pour automatiser tout ça : 
