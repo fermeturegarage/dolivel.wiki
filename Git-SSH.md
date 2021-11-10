@@ -50,6 +50,8 @@ Généralement le nom utilisé est `origin`
 ```console
 Dans le dossier du projet
 $ git remote add [nom_remote] ssh://[user]@[host/ip]:[port]/chemin/dossier
+$ ssh -v [user]@[host/ip] -p [port]
+On répond yes pour autoriser la liaison
 ```
 
 ## Envoyer le projet vers le serveur distant
