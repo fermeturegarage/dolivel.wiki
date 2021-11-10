@@ -12,7 +12,7 @@ $ ssh-keygen
 
 Dossier caché des clés SSH :
 
-**Linus** : `/home/[user]/.ssh`
+**Linux** : `/home/[user]/.ssh`
 
 **Windows** : `C:\Usilisateurs\[User]\.ssh`
 
@@ -32,12 +32,14 @@ On ajoute la clé publique qu'on à copié
 
 ## Initialisation de Git
 
-Il faut que Git soit initialisé sur la machine locale et sur le serveur distant :
+On prépare le serveur : 
 
 ```console
 Dans le dossier du projet (si ce n'est pas déjà fait)
-$ git init
+$ git init --bare [nom_projet].git
 ```
+
+Sur le serveur 
 
 ## Remote Git vers serveur distant
 
@@ -56,10 +58,29 @@ $ git remote add [nom_remote] ssh://[user]@[host/ip]:[port]/chemin/dossier
 $ git push [nom_remote] [branche]
 ```
 
-## Se placer dans la bonne branche
+## Rendre accessible par Apache
 
-Pour que le dossier affiche les fichiers de la branche voulue :
+Dans le dossier qui devra être affiché : 
 
 ```console
-$ git checkout [branche]
+$ git init
+$ git remote add origin [nom_projet].git
+$ git fetch
+$ git git checkout -t origin/master
+```
+
+On crée le hook pour automatiser tout ça : 
+
+```bash
+#!/bin/bash
+echo "********** mise en production *********"
+cd /var/www/html/[Projet]
+unset GIT_DIR
+git pull [nom_remote] [branche]
+```
+
+On s'assure que l'utilisateur à les bons droits : 
+
+```console
+$ chmod +x MonProjet.git/hooks/post-update
 ```
