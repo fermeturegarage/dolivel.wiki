@@ -1,20 +1,26 @@
 # Créer application Android :
 
-## On installe Ionic sur notre machine
+## Installation
+
+### On installe Ionic sur notre machine
+
+[Ionic Framework](https://ionicframework.com)
 
 ```bash
 $ npm install -g @ionic/cli
 ```
 
-## Nouveau projet Ionic
+### Nouveau projet Ionic
 
 ```bash
 $ ionic start
 ```
 
+## Développement
+
 On développe son application ...
 
-## On construit Android
+### On build Android
 
 Si le dossier existe déjà on supprime et on refait
 
@@ -22,12 +28,20 @@ Si le dossier existe déjà on supprime et on refait
 $ ionic capacitor add android
 ```
 
-## On ouvre avec Android Studio
+## Création de l'APK
+
+### On ouvre avec Android Studio
+
+[Android Studio](https://developer.android.com/studio)
 
 ```bash
 $ npx cap open android
 ```
 
-# On crée l'APK avec Android Studio
+### On test l'application
+
+`Run` -> `Run 'app'` ou `Maj + F10`
+
+### On crée l'APK
 
 `Build` -> `Build Bundle(s) APK(s)` -> `Build APK(s)`
