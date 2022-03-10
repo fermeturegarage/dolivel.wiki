@@ -10,6 +10,8 @@ $ mkdir /chemin/nom_projet
 $ cd /chemin/nom_projet
 $ git init
 $ git config receive.denyCurrentBranch ignore
+
+# Gestion des hooks ... CA MARCHE PAS 😭 
 $ cp .git/hooks/post-update.sample  .git/hooks/post-update
 $ chmod +x .git/hooks/post-update
 $ nano .git/hooks/post-update
