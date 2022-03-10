@@ -4,14 +4,14 @@
 Connexion SSH configurée entre ordi et serveur, Git installé sur les 2
 
 ## Configuration
-### Sur le serveur :
+### Sur le serveur (configuration) :
 ```bash
 $ mkdir /chemin/nom_projet
 $ cd /chemin/nom_projet
 $ git init
 $ git config receive.denyCurrentBranch ignore
 
-# Gestion des hooks ... CA MARCHE PAS 😭 
+# Gestion des hooks ... CA MARCHE PAS LES HOOKS ... 😭 
 $ cp .git/hooks/post-update.sample  .git/hooks/post-update
 $ chmod +x .git/hooks/post-update
 $ nano .git/hooks/post-update
@@ -23,12 +23,22 @@ git checkout nom_branche
 git reset --hard
 ```
 
-### Sur l'ordi :
+### Sur l'ordi (configuration) :
 ```bash
 $ ssh -v nom_utilisateur@ip_ou_host_du_serveur -p port_ssh # Si jamais fait
 $ git remote add nom_remote ssh://nom_utilisateur@ip_ou_host_du_serveur:port_ssh/chemin/nom_projet
 $ git push nom_remote nom_branche
 ```
+
+### Sur le serveur (configuration) :
+```bash
+$ git checkout nom_branche
+```
+
+## Utilisation :
+Sur l'ordi `$ git push nom_remote nom_branche`
+
+Sur le serveur `$ git reset --hard`
 
 ## Explications détaillées
 ### Sur le serveur :
