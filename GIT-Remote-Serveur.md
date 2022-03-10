@@ -1,4 +1,4 @@
-# GIT Remote Serveur
+# GIT Remote Serveur sans `--bare`
 
 ## Prérequis
 Connexion SSH configurée entre ordi et serveur, Git installé sur les 2
