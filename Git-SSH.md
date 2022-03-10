@@ -82,6 +82,12 @@ cd /var/www/html/[Projet]
 unset GIT_DIR
 git pull [nom_remote] [branche]
 ```
+Alternative a `git pull [nom_remote] [branche]` : 
+
+```bash
+git reset --hard [nom_remote] [branche]
+# Permet de faire des resets et git push -f sur sa machine locale
+```
 
 On s'assure que l'utilisateur à les bons droits : 
 
