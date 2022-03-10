@@ -15,8 +15,9 @@ $ chmod +x .git/hooks/post-update
 $ nano .git/hooks/post-update
 
 # On efface les exemples, on ajoute le code ci-après et on sauvegarde
-unset GIT_DIR
+unset GIT_DIR # Je sais pas trop à quoi ça sert ...
 cd /chemin/nom_projet
+git checkout nom_branche
 git reset --hard
 ```
 
@@ -53,7 +54,7 @@ Si tous se passe bien, le git du serveur contient la branche !
 ### Sur le serveur :
 Rien ? normal tout est dans le git mais le HEAD ne pointe pas la branche :
 ```console
-$ checkout nom_branche
+$ git checkout nom_branche
 ```
 
 Et si on veut push depuis notre ordi (c'est le but ici) :
