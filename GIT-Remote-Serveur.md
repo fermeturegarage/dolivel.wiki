@@ -3,6 +3,10 @@
 ## Prérequis
 Connexion SSH configurée entre ordi et serveur, Git installé sur les 2
 
+⚠️ **Il vaut mieux utiliser un [dépôt intermédiaire](Git-SSH#mise-en-place-du-ssh-sur-git-distant) `--bare` pour automatiser un déploiement sur serveur distant !** ⚠️ 
+
+Les tests ci-dessous ne sont pas du tout propres !!! 🤣 
+
 ## Configuration
 ### Sur le serveur (configuration) :
 ```bash
