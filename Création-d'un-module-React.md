@@ -121,3 +121,17 @@ On vérifie si le test fonctionne
 ```bash
 $ npm test
 ```
+
+### Préparation de la publication
+
+## Ajout de React
+
+### Configuration
+
+### Changement de code
+
+### Tests
+
+## Test du module dans un projet React
+
+# Création rapide de l'espace de travail (résumé)
