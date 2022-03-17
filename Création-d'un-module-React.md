@@ -5,13 +5,13 @@
 ## Mise en place du squelette
 
 On initialise le projet avec [npm init](https://docs.npmjs.com/cli/v8/commands/npm-init)
-```console
+```bash
 $ mkdir monprojet
 $ cd monprojet
 $ npm init
 ```
 
-On crée le point d'entrée du module -> nom du fichier défini dans `package.json`, ex: `"main": "index.js",`
+On crée le point d'entrée du module `$ nano index.js` -> nom du fichier défini dans `main` de `package.json`
 ```jsx
 // index.js (pour l'exemple, c'est le point d'entrée du module)
 module.export = {
@@ -26,18 +26,19 @@ module.export = {
 ### Configuration
 
 On installe `Type-script` dans le projet avec [npm install](https://docs.npmjs.com/cli/v8/commands/npm-install)
-```console
+```bash
 $ npm i -D typescript # -D, --save-dev : Le paquet ne sera installé qu'en développement
 ```
 
-On crée le fichier de configuration de Type-script
+On crée le fichier de configuration de Type-script `$ nano tsconfig.json`
 
 ```json
+# tsconfig.json
 {
   "compilerOptions": {
     "outDir": "build", # Emplacement des fichiers .js générés
     "module": "esnext",
-    "target": "es5", # Syntaxe JS cible (pour adapter le code généré aux navigateurs)
+    "target": "es5", # Type de code JS généré par Type-script
     "lib": ["es6", "dom", "es2016", "es2017"],
     "sourceMap": true, # Carte source ay Type-script original pour débogage des fichiers créés
     "allowJs": false,
@@ -58,6 +59,65 @@ On crée le fichier de configuration de Type-script
 }
 ```
 
+### Réorganisation du projet
 
+On crée un dossier `src` puis on y déplace le fichier `index.js` en le renommant `index.ts`
+```bash
+$ mkdir src
+$ mv index.js src/index.ts
+```
 
+Ensuite on modifie `$ nano src/index.ts` pour qu'il corresponde aux option de `tsconfig.json`
+```typescript
+export function testMethod(param: string) {
+  return "Hello " + param;
+}
+```
 
+Enfin on ajoute le script à `$ nano package.json` pour pouvoir exécuter le `build` Type-script
+```json
+"scripts": {
+  "build": "tsc", # Ligne à ajouter dans scripts
+  "test": "echo \"Error: no test specified\" && exit 1"
+},
+```
+
+On peut tester la commande `$ npm run build`, ce qui va créer le dossier `build`
+
+* `build/index.js` - Le fichier compilé
+* `build/index.js.map` - La carte source
+* `build/index.f.ts` - Les définitions de types
+
+### Mise en place des tests
+
+Utilisation du framework [Jest](https://jestjs.io/docs/getting-started)
+```bash
+$ npm i -D ts-jest jest @types/jest
+$ nano package.json
+```
+```json
+"scripts": {
+  "build": "tsc",
+  "test": "jest" # On modifie la ligne "test"
+},
+"jest": { # On ajoute "jest"
+  "preset": "ts-jest",
+  "testEnvironment": "node"
+},
+```
+```bash
+$ mkdir src/__tests__
+$ nano src/__tests__/function.spec.ts
+```
+```typescript
+// On importe la méthode "testMethod" et on vérifie que testMethod("World") rend "Hello World"
+import { testMethod } from "..";
+test("create a new hello", () => {
+  expect(testMethod("World")).toBe("Hello World");
+});
+```
+
+On vérifie si le test fonctionne
+```bash
+$ npm test
+```
